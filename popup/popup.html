@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Лупа</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header><img src="../icons/128.png" alt=""><h1>Лупа</h1></header>
+<main>
+  <section class="row">
+    <div><h2>Клавиша</h2><p id="ru" class="mut"></p></div>
+    <button id="key" type="button" aria-describedby="note"></button>
+  </section>
+  <p id="note" class="mut" role="status"></p>
+  <dl>
+    <div><dt>Подержать</dt><dd>картинка видна, пока держите</dd></div>
+    <div><dt>Нажать</dt><dd>картинка откроется, колесо приближает</dd></div>
+  </dl>
+  <label class="row line" id="site">
+    <span><b>Работает на этом сайте</b><span id="host" class="mut"></span></span>
+    <input type="checkbox" role="switch" id="on">
+  </label>
+  <p id="none" class="mut line" hidden>Эта вкладка не с сайта. На служебных страницах Chrome клавиша не работает.</p>
+</main>
+<script src="../core.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

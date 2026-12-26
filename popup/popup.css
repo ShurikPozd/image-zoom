@@ -1,0 +1,32 @@
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfb,#1b2421);--ink:light-dark(#17231f,#e8f0ec);--mut:light-dark(#53655e,#a4b6af);--line:light-dark(#d5dfda,#34433d);--soft:light-dark(#edf4f0,#26332e);--main:light-dark(#2f7564,#7cc4b0);--knob:light-dark(#fff,#14201b)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+/* ширина жёсткая: окошко Chrome подстраивается под страницу, на Mac без неё оно сжимается */
+html{overflow-x:hidden}
+body{margin:0;width:360px;background:var(--bg);color:var(--ink);font:16px/1.4 "Segoe UI Variable Text","Segoe UI",-apple-system,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--line)}
+header img{width:40px;height:40px;display:block}
+h1{font-size:21px;line-height:1.2;margin:0;font-weight:700}
+h2,b{font-size:16px;line-height:1.4;margin:0;font-weight:600;display:block}
+p,dl,dd{margin:0}
+main{padding:16px;display:grid;gap:14px}
+.mut{color:var(--mut);font-size:15px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.line{border-top:1px solid var(--line);padding-top:16px}
+label.row{cursor:pointer}
+#host{display:block;overflow-wrap:anywhere}
+#key{font-family:inherit;font-size:18px;line-height:1;font-weight:600;color:inherit;min-width:56px;height:48px;padding:0 16px;border:1px solid var(--line);border-bottom-width:3px;border-radius:10px;background:var(--soft);cursor:pointer}
+#key:hover{border-color:var(--main)}
+#key.wait{font-size:15px;color:var(--main);border-color:var(--main)}
+#key:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+#note:empty,#ru:empty{display:none}
+dl{display:grid;gap:8px}
+dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:baseline}
+dt{font-size:15px}
+dd{color:var(--mut);font-size:15px}
+input{appearance:none;width:52px;height:30px;border-radius:15px;background:var(--mut);position:relative;margin:0;cursor:pointer}
+input::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:var(--knob);left:3px;top:3px}
+input:checked{background:var(--main)}
+input:checked::after{left:25px}
+@media(prefers-reduced-motion:no-preference){#key{transition:transform .1s,border-color .15s}input{transition:background .15s}input::after{transition:left .15s}}
