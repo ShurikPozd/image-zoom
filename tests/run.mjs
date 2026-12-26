@@ -224,7 +224,9 @@ try {
     ok("Esc закрывает, сайту не достаётся", !(await see(p.sid)) && (await ev(p.sid, "keys.length")) === 0, await ev(p.sid, "keys"));
     await key(p.sid, "keyDown", { ...ESC }); await key(p.sid, "keyUp", { ...ESC });
     ok("следующий Esc — сайту", (await ev(p.sid, "keys.join()")) === "keydown:Escape,keyup:Escape", await ev(p.sid, "keys"));
-    await tap(p.sid); await tap(p.sid);
+    await tap(p.sid);
+    ok("Z сразу после закрытия открывает снова", (await see(p.sid))?.mode === "stay");
+    await tap(p.sid);
     ok("повторная Z закрывает", !(await see(p.sid)));
     await tap(p.sid); await key(p.sid, "keyDown"); for (let i = 0; i < 5; i++) await key(p.sid, "keyDown", { autoRepeat: true });
     ok("удержание при закрытии не открывает снова", !(await see(p.sid))); await key(p.sid, "keyUp");

@@ -54,14 +54,20 @@
 
   // — где мышь
   let mouse = null;
+  let here = false; // мышь не уходила из этого фрейма
   let menuAt = null; // последний правый щелчок
-  on("pointermove pointerover pointerdown", (e) => (mouse = { x: e.clientX, y: e.clientY }), { passive: true });
+  on("pointermove pointerover pointerdown", (e) => {
+    mouse = { x: e.clientX, y: e.clientY };
+    here = true;
+  }, { passive: true });
+  on("pointerout", (e) => e.relatedTarget || (here = false), { passive: true });
   on("contextmenu", (e) => (menuAt = { x: e.clientX, y: e.clientY, t: Date.now() }), { passive: true });
 
   // {pic} — картинка в этом фрейме, {frame} — мышь в другом, {} — под мышью ничего
   function look() {
     const h = hovered();
-    if (!h) return { frame: true };
+    // сразу после закрытия просмотра, или когда сайт заменил элемент под мышью, браузер ещё не знает, над чем она
+    if (!h) return here ? at(mouse.x, mouse.y) : { frame: true };
     if (/^(?:iframe|frame|object|embed)$/.test(h.localName)) return { frame: true };
     return mouse ? at(mouse.x, mouse.y) : {};
   }
@@ -291,7 +297,7 @@
   }
   const HANDLE = {
     find: () => {
-      if (!mouse || !hovered()) return undefined;
+      if (!mouse || (!hovered() && !here)) return undefined;
       const { pic } = look();
       return pic && { pic: { ...plain(pic), from: ME } };
     },
