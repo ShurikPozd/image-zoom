@@ -4,6 +4,8 @@
 
   const HOLD = 300; // мс: дольше держали клавишу — «посмотреть», короче — «открыть»
   const MARGIN = 24; // поле вокруг картинки: всегда есть, куда щёлкнуть мимо
+  const ICON = 36; // меньше — обычно значок
+  const SMALL = 20; // ещё меньше — смайлик в тексте
   const SOFT = 2; // во столько раз растягиваем маленькую картинку сами, дальше только колесом
 
   // srcset: адреса с запятыми внутри и data: разбираются как в стандарте
@@ -114,7 +116,10 @@
 
   // Стоит ли считать это картинкой: значки, распорки и полоски — нет
   function worth({ bw, bh, nw = 0, nh = 0, svg = false, better = false }) {
-    if (Math.max(bw, bh) < (svg ? 64 : 36) || Math.min(bw, bh) < 16) return false;
+    const big = Math.max(bw, bh);
+    if (big < (svg ? 64 : SMALL) || Math.min(bw, bh) < 16) return false;
+    // мельче значка — только если на самом деле картинка заметно крупнее: аватарка в ответах YouTube 24×24
+    if (big < ICON && !better && !(Math.max(nw, nh) >= 64 && Math.max(nw, nh) >= big * 2.5)) return false;
     if (svg || !nw || !nh) return true;
     return better || (Math.max(nw, nh) >= 40 && Math.min(nw, nh) >= 8);
   }
@@ -157,5 +162,5 @@
 
   const settings = (o) => ({ key: goodKey(o?.key) ? o.key : "KeyZ", off: Array.isArray(o?.off) ? o.off.filter((h) => typeof h === "string") : [] });
 
-  globalThis.LupaCore = { HOLD, parseSrcset, largest, parseBackground, isImageFile, isSvg, attrRank, looksLikeUrl, alpha, known, rank, worth, fit, limits, zoomAt, clampPan, wheelFactor, goodKey, keyName, ruName, settings };
+  globalThis.LupaCore = { HOLD, parseSrcset, largest, parseBackground, isImageFile, isSvg, attrRank, looksLikeUrl, alpha, known, rank, worth, fit, limits, ICON, zoomAt, clampPan, wheelFactor, goodKey, keyName, ruName, settings };
 })();

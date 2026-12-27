@@ -155,10 +155,11 @@
     const hits = stack(document, x, y);
     let wall = null; // непрозрачное: что под ним, того не видно
     let video = null;
+    let tiny = null; // мелкая картинка: значок в углу фотографии уступает самой фотографии
     let back = null; // фон-картинка: если сразу под ней лежит настоящая, это был значок поверх (кнопка «Играть»)
     for (let i = 0; i < hits.length; i++) {
       const el = hits[i];
-      if (/^(?:iframe|frame|object|embed)$/.test(el.localName)) return back ? { pic: back } : wall ? {} : { frame: true };
+      if (/^(?:iframe|frame|object|embed)$/.test(el.localName)) return back || tiny ? { pic: back || tiny } : wall ? {} : { frame: true };
       if (el.localName === "video") {
         video ||= el.getBoundingClientRect();
         continue;
@@ -168,13 +169,17 @@
         pic = own(el, hits, i) || silent(el, hits, x, y);
       } catch {} // кривой адрес
       if (pic && (!wall || inside(pic.el, wall)) && (!video || sameSpot(pic.el.getBoundingClientRect(), video))) {
+        if (Math.max(pic.bw, pic.bh) < C.ICON && !pic.better.length) {
+          tiny ||= pic;
+          continue;
+        }
         const img = el.localName === "img" || pic.el.localName === "img";
         if (img) return { pic: back && !cover(back.el.getBoundingClientRect(), pic.el.getBoundingClientRect()) ? back : pic };
         back ||= pic;
       }
       if (!wall && el instanceof HTMLElement && solid(el) && !(video && el.querySelector("video"))) wall = el;
     }
-    return back ? { pic: back } : {};
+    return back || tiny ? { pic: back || tiny } : {};
   }
   // b — слой поверх картинки p: того же размера или маленькая кнопка на ней
   const cover = (b, p) => sameSpot(b, p) || (b.left >= p.left - 2 && b.right <= p.right + 2 && b.top >= p.top - 2 && b.bottom <= p.bottom + 2 && b.width * b.height < p.width * p.height * 0.25);

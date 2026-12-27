@@ -45,7 +45,12 @@ test("порядок загрузки: лучшее первым, без пов�
   assert.deepEqual(r.map((x) => x.u), ["https://a.test/full.jpg", "https://a.test/m.jpg", "https://a.test/s.jpg"]);
 });
 test("значки и заглушки пропускаются", () => {
-  assert.ok(!C.worth({ bw: 24, bh: 24, nw: 96, nh: 96 }));
+  assert.ok(!C.worth({ bw: 24, bh: 24, nw: 48, nh: 48 }));
+  assert.ok(!C.worth({ bw: 32, bh: 32, nw: 64, nh: 64 }));
+  assert.ok(!C.worth({ bw: 16, bh: 16, nw: 128, nh: 128 })); // смайлик в тексте
+  assert.ok(!C.worth({ bw: 24, bh: 24 }));
+  assert.ok(C.worth({ bw: 24, bh: 24, nw: 88, nh: 88 })); // аватарка в ответах YouTube
+  assert.ok(C.worth({ bw: 24, bh: 24, nw: 24, nh: 24, better: true }));
   assert.ok(!C.worth({ bw: 300, bh: 200, nw: 1, nh: 1 }));
   assert.ok(!C.worth({ bw: 300, bh: 6, nw: 300, nh: 6 }));
   assert.ok(!C.worth({ bw: 48, bh: 48, svg: true }));
